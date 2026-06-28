@@ -1,0 +1,26 @@
+# application-test.yaml — Integration test ortamında kullanılır.
+# H2 veya TestContainers aracılığıyla izole DB kullanılır.
+# NOT: PostGIS gerektiren spatial testler için TestContainers zorunludur (aşağıda detay).
+
+spring:
+  flyway:
+    enabled: false   # Testlerde Flyway yerine Hibernate create-drop kullanılır
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+  data:
+    redis:
+      # TestContainers olmadan basit testlerde embedded Redis simülasyonu için
+      host: localhost
+      port: 6370  # Gerçek Redis ile çakışmasın
+
+app:
+  jwt:
+    secret: test-secret-key-at-least-32-characters-long-for-hs256!
+    expiration-ms: 3600000
+    cookie-secure: false
+  gemini:
+    api-key: test-mock-key

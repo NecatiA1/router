@@ -1,0 +1,36 @@
+# application.yaml — Tüm profillerin paylaştığı ortak temel konfigürasyon.
+# Hassas değerlerin BURADA OLMADIĞINA dikkat et!
+# Bunlar profil dosyalarına (application-local.yaml, application-docker.yaml) taşındı.
+
+spring:
+  jpa:
+    database-platform: org.hibernate.spatial.dialect.postgis.PostgisDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+# Swagger UI
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    try-it-out-enabled: true
+  api-docs:
+    path: /v3/api-docs
+
+# Actuator (Docker healthcheck için /actuator/health endpoint'i)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

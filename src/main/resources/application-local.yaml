@@ -1,0 +1,36 @@
+# application-local.yaml — Geliştirici makinesinde kullanılır.
+# Aktif etmek için: -Dspring.profiles.active=local
+#
+# Neden ayrı profil?
+# Geliştirici makinesindeki localhost adresleri Production'daki servis adlarından farklıdır.
+# Bu dosya .gitignore'a eklenmez ama içindeki değerler ekibe göre farklılaşabilir.
+# Gerçek sırlar için: application-local-secrets.yaml (.gitignore'a ekle).
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/route_db
+    username: necatia
+    password: necati1907!
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      # Geliştirme ortamında Redis şifresiz çalışabilir
+      # password: (boş bırak)
+
+app:
+  jwt:
+    # Geliştirme için yeterli uzunlukta bir secret (Production'da değiştir!)
+    secret: local-dev-secret-key-at-least-32-characters-long-for-hs256!
+    expiration-ms: 86400000  # 24 saat
+    cookie-secure: false
+  gemini:
+    api-key: ${GEMINI_API_KEY:}  # .env dosyasından veya IDE environment'tan alınır

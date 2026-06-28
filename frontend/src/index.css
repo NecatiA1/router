@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@500;700&display=swap');
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #0d0d12;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1a1a24 0%, #0d0d12 100%);
+  /* Mobil: tarayıcı çubuklarının sayfayı küçültmesini önle */
+  height: 100dvh;
+  width: 100dvw;
+}
+
+.app-container {
+  position: relative;
+  width: 100dvw;
+  height: 100dvh;
+}
+
+/* UI Katmanı: Canvas'ın üstünde duracak, tıklamaları alttaki 3D nesnelere geçirmeyecek yerler hariç */
+.ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* UI kutusu dışındaki tıklamalar 3D'ye geçer */
+}
+
+/* Header */
+.top-bar {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: auto;
+  font-family: 'Outfit', sans-serif;
+}
+
+@media (max-width: 600px) {
+  .top-bar { left: 16px; right: 16px; top: 12px; }
+  h1 { font-size: 1.6rem !important; }
+}
+
+
+h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  background: -webkit-linear-gradient(45deg, #a29bfe, #fd79a8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.ai-badge {
+  font-size: 0.9rem;
+  background: rgba(162, 155, 254, 0.2);
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(162, 155, 254, 0.5);
+  vertical-align: middle;
+  margin-left: 10px;
+  -webkit-text-fill-color: #a29bfe;
+}
+
+.theme-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-top: 5px;
+}
+
+/* Yükleme Ekranı (Oyunsu Micro-interaction) */
+.loading-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.7);
+  padding: 20px 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-left-color: #a29bfe;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Interaktif UI elemanları için pointer event'i geri açıyoruz */
+.magic-buttons-container {
+  pointer-events: auto;
+}

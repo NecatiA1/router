@@ -1,0 +1,43 @@
+# application-docker.yaml — Docker Compose ortamında kullanılır.
+# Konteyner servis adları (postgres, redis) hostname olarak kullanılır.
+# Tüm hassas değerler Docker environment variable'larından gelir (docker-compose.yml'daki env:).
+#
+# Neden ${VAR:default} syntax?
+# Eğer environment variable set edilmemişse hata fırlatmak yerine güvenli bir default kullanır.
+server:
+  port: 8080
+  address: 0.0.0.0  # 🧠 Tüm dış ağ isteklerini içeriye buyur eder.
+
+spring:
+  datasource:
+    # Neden "postgres"? Docker Compose'da service name = hostname
+    url: jdbc:postgresql://postgres:5432/${POSTGRES_DB:route_db}
+    username: ${POSTGRES_USER:necatia}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    # 🧠 KRİTİK HİBERNATE 7 GÜNCELLEMESİ:
+    # Ana dosyadaki (varsa) hatalı dialect satırını ezmek için boş bırakıyoruz.
+    # Hibernate 7, PostGIS uzantısını sürücüden kendi kendine otomatik tanıyacak!
+    database-platform: "" 
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect # Hibernate 7'de spatial artık çekirdeğe gömülü.
+    show-sql: true
+
+  data:
+    redis:
+      host: redis
+      port: 6379
+      password: ${REDIS_PASSWORD}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: 86400000
+    cookie-secure: ${JWT_COOKIE_SECURE:false}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
